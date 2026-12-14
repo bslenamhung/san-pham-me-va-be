@@ -111,3 +111,13 @@
 /* Clinic logo in the shop header */
 .clinic-logo-small{display:block;width:68px;height:68px;flex:0 0 68px;object-fit:contain;border-radius:14px;background:#fff;padding:2px}
 @media(max-width:600px){.clinic-logo-small{width:58px;height:58px;flex-basis:58px}}
+
+
+/* Birthday coupon checkout */
+.shop-coupon-box{margin:16px 0;padding:14px;border:1px solid #ead2dc;border-radius:14px;background:#fff8fb}
+.shop-coupon-box>label{display:block;margin-bottom:8px;font-weight:700;color:#813852}
+.shop-coupon-entry{display:flex;gap:8px;align-items:center}
+.shop-coupon-entry input{flex:1;min-width:0}
+.shop-coupon-entry button{white-space:nowrap}
+#coupon-message{margin:8px 0 0;font-size:13px;color:#765d68}
+.coupon-discount-row strong{color:#b23c68}
