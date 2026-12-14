@@ -1,0 +1,19 @@
+{
+  "id": "/san-pham-me-va-be/admin.html",
+  "name": "Quản trị cửa hàng BS Hùng",
+  "short_name": "Quản trị cửa hàng",
+  "description": "Nhận thông báo đơn hàng mới của cửa hàng mẹ và bé BS Hùng.",
+  "start_url": "/san-pham-me-va-be/admin.html",
+  "scope": "/san-pham-me-va-be/",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#b94d72",
+  "icons": [
+    {
+      "src": "https://bslenamhung.github.io/theo-doi-thai-ky/clinic-logo-bs-hung.jpg?v=20261011-official-logo",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
