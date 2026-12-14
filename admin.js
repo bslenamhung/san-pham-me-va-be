@@ -17,8 +17,31 @@ function startOrderNotifications(){
  }
  if(!orderPollStarted){orderPollStarted=true;window.setInterval(()=>loadOrders(),30000)}
 }
+function base64UrlToUint8Array(value){
+ const padding="=".repeat((4-value.length%4)%4);
+ const raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
+ return Uint8Array.from(raw,ch=>ch.charCodeAt(0));
+}
 $("#enable-order-notifications")?.addEventListener("click",async()=>{
- if(!("Notification" in window)){msg("#admin-msg","Trình duyệt này chưa hỗ trợ thông báo hệ thống.");return}
- const permission=await Notification.requestPermission();
- msg("#admin-msg",permission==="granted"?"Đã bật thông báo đơn hàng mới trên thiết bị này.": "Bạn chưa cấp quyền thông báo. Trang quản trị vẫn sẽ cập nhật đơn mới khi đang mở.");
+ const button=$("#enable-order-notifications");
+ button.disabled=true;
+ try{
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Thiết bị hoặc trình duyệt chưa hỗ trợ thông báo đẩy.");
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  if(isIOS&&!standalone)throw new Error("Trên iPhone/iPad, hãy thêm trang quản trị vào Màn hình chính và mở bằng biểu tượng ứng dụng trước khi bật thông báo.");
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted")throw new Error("Bạn chưa cấp quyền thông báo cho trang quản trị.");
+  const registration=await navigator.serviceWorker.register("./shop-admin-sw.js",{scope:"./"});
+  await navigator.serviceWorker.ready;
+  const {data:keyData,error:keyError}=await s.functions.invoke("shop-admin-push",{body:{action:"public_key"}});
+  if(keyError||!keyData?.publicKey)throw keyError||new Error("Không lấy được khóa thông báo.");
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64UrlToUint8Array(keyData.publicKey)});
+  const {error}=await s.functions.invoke("shop-admin-push",{body:{action:"subscribe",subscription:subscription.toJSON()}});
+  if(error)throw error;
+  msg("#admin-msg","Đã bật thông báo đơn hàng mới trên thiết bị này. Bạn có thể đóng trang quản trị.");
+  const toast=$("#admin-order-toast");if(toast){toast.hidden=false;toast.textContent="✓ Thiết bị này đã đăng ký nhận thông báo đơn hàng mới.";}
+ }catch(error){console.error("Admin push setup failed",error);msg("#admin-msg",error?.message||"Chưa bật được thông báo. Vui lòng thử lại.");}
+ finally{button.disabled=false;}
 });
