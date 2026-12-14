@@ -121,3 +121,10 @@
 .shop-coupon-entry button{white-space:nowrap}
 #coupon-message{margin:8px 0 0;font-size:13px;color:#765d68}
 .coupon-discount-row strong{color:#b23c68}
+
+
+/* Admin order alerts and birthday coupon details */
+.admin-order-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-order-toast{margin:12px 0;padding:13px 16px;border:1px solid #e7bfd0;border-radius:12px;background:#fff2f7;color:#853652;font-weight:700}
+.order-coupon-line{padding:8px 10px;border-radius:9px;background:#fff4f8;color:#873754}
+@media(max-width:560px){.admin-order-actions{width:100%}.admin-order-actions .btn{flex:1}}
