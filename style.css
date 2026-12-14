@@ -128,3 +128,10 @@
 .admin-order-toast{margin:12px 0;padding:13px 16px;border:1px solid #e7bfd0;border-radius:12px;background:#fff2f7;color:#853652;font-weight:700}
 .order-coupon-line{padding:8px 10px;border-radius:9px;background:#fff4f8;color:#873754}
 @media(max-width:560px){.admin-order-actions{width:100%}.admin-order-actions .btn{flex:1}}
+
+/* Clickable order bell and alert */
+.admin-order-bell{background:#fff2f7!important;border-color:#e9bfd0!important;color:#8c3656!important}
+.admin-order-toast{display:block;cursor:pointer;text-align:left;width:100%;font:inherit}
+.admin-order-toast[hidden]{display:none!important}
+.order-alert-hint{display:block;margin-top:5px;font-size:12px;font-weight:600;opacity:.75}
+.order-alert-highlight{outline:3px solid #d98aaa;outline-offset:3px;transition:outline-color .3s}
